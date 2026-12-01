@@ -1,0 +1,104 @@
+.filters {
+  display: grid;
+  gap: 14px;
+  margin: 30px 0 22px;
+}
+
+.search {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 15px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  box-shadow: none;
+}
+
+.search:focus,
+.search:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tab {
+  min-height: 34px;
+  padding: 7px 12px;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 12px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.tab:hover {
+  background: var(--color-hover);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.active,
+.active:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.selects label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.selects select {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 30px 6px 10px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+@media (max-width: 560px) {
+
+  .selects {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .selects label {
+    justify-content: space-between;
+  }
+
+  .selects select {
+    width: 65%;
+  }
+  
+}

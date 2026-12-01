@@ -1,4 +1,4 @@
-import type { Run, RunsQuery } from '../../types/run';
+import type { Run, RunsQuery } from '../types/run';
 
 export interface RunsApi {
   getRuns(query?: RunsQuery): Promise<Run[]>;

@@ -1,0 +1,184 @@
+.page {
+  width: min(100% - 48px, var(--container-width));
+  margin: 0 auto;
+  padding: 34px 0 64px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.titleBlock {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.header h1 {
+  font-size: clamp(36px, 6vw, 58px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.repository {
+  margin-top: 9px;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.repository span {
+  padding: 0 5px;
+}
+
+.section {
+  margin-top: 14px;
+  padding: 20px 0;
+  background: transparent;
+  border-top: 1px solid var(--color-border);
+}
+
+.section h2 {
+  margin-bottom: 16px;
+  font-size: 25px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.infoGrid dt {
+  margin-bottom: 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.infoGrid dd {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.logs {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  list-style: none;
+}
+
+.logLine {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 12px;
+}
+
+.logLine:last-child {
+  border-bottom: 0;
+}
+
+.lineNumber {
+  flex: 0 0 22px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.logLine code {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-text-secondary);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 20px;
+  text-align: center;
+  background: transparent;
+}
+
+.state p {
+  color: var(--color-text-secondary);
+}
+
+.action {
+  min-height: 38px;
+  padding: 8px 14px;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 0;
+  border-radius: 7px;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-text);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+
+  .page {
+    width: min(100% - 32px, var(--container-width));
+    padding-top: 24px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .infoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section {
+    padding: 17px 0;
+  }
+  
+}

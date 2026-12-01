@@ -1,44 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Colors */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
+  --font-display: 'Bodoni Moda', serif;
+  --font-body: 'Manrope', sans-serif;
+  --container-width: 1120px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --transition-normal: 250ms ease;
+  --text-xs: 12px;
+}
 
-  --color-text: #171717;
-  --color-text-secondary: #737373;
+:root,
+[data-theme='light'] {
+  --color-primary: #081A33;
+  --color-on-primary: #FDFAF7;
+  --color-background: #FDFAF7;
+  --color-surface: #fffefa;
+  --color-text: #081A33;
+  --color-text-secondary: #687486;
+  --color-border: #d9dce0;
+  --color-border-subtle: #e8e9e8;
+  --color-hover: #e9edf1;
+  --shadow-sm: 0 5px 22px rgba(15, 35, 60, 0.05);
+}
 
-  --color-background: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-border: #e5e5e5;
-
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
-
-  /* Typography */
-  --font-family: Inter, Arial, sans-serif;
-
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 20px;
-  --font-size-xl: 24px;
-  --font-size-2xl: 32px;
-
-  /* Spacing */
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-5: 20px;
-  --spacing-6: 24px;
-  --spacing-8: 32px;
-
-  /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-
-  /* Other */
-  --container-width: 1200px;
-  --transition: 0.2s ease;
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-primary: #FDFAF7;
+  --color-on-primary: #081A33;
+  --color-background: #081A33;
+  --color-surface: #0b203a;
+  --color-text: #FDFAF7;
+  --color-text-secondary: #a8b4c3;
+  --color-border: #34465b;
+  --color-border-subtle: #263a51;
+  --color-hover: #182e48;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.18);
 }

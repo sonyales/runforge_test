@@ -1,75 +1,81 @@
-# React + TypeScript + Vite
+# Runforge — Runs dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Дашборд для просмотра запусков AI-агентов. Приложение использует React, TypeScript и Vite; данные предоставляет локальный mock API.
 
-Currently, two official plugins are available:
+## Требования
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19+ или 22.12+
+- npm
 
-## React Compiler
+## Установка и запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Для production-сборки:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
+npm run preview
 ```
+
+## Тесты и качество кода
+
+```bash
+# Запустить тесты в watch-режиме
+npm test
+
+# Однократный запуск всех тестов
+npm run test:run
+
+# Проверка TypeScript и production-сборка
+npm run build
+
+# ESLint
+npm run lint
+
+# Проверка форматирования
+npm run format:check
+```
+
+Автотесты покрывают:
+- фильтрацию списка по статусу;
+- поиск по названию запуска или репозиторию;
+- переход к деталям запуска и отображение логов.
+
+Также есть тесты mock API и утилит форматирования даты и длительности.
+
+## Возможности
+
+- список запусков с названием, репозиторием, веткой, статусом, датой и длительностью;
+- четыре статуса: Queued, Running, Succeeded, Failed;
+- совместная работа поиска, фильтра статуса и фильтра репозитория;
+- сортировка по дате и длительности;
+- отдельная страница подробностей с логами и результатом;
+- состояния загрузки, ошибки с повторным запросом и пустой выдачи;
+- переключение светлой/тёмной темы;
+- адаптивные карточки, включая узкие экраны.
+
+## Структура проекта
+
+```text
+src/
+├── app/                 # маршруты и корневой компонент
+├── components/          # карточки, список, фильтры и бейдж статуса
+├── data/                # локальные mock-данные запусков
+├── hooks/               # загрузка списка/деталей и управление темой
+├── pages/
+│   ├── RunsPage/        # список, поиск, фильтры и состояния выдачи
+│   └── RunDetailsPage/  # подробности конкретного запуска
+├── services/            # контракт API и реализация mock API
+├── styles/              # reset, CSS-переменные и глобальные стили
+├── test/                # настройка тестового окружения
+├── types/               # типы данных и статусов
+└── utils/               # форматирование даты и длительности
+```
+
+## Данные
+
+Набор `src/data/mockRuns.ts` содержит восемь примеров запусков со всеми четырьмя статусами. Mock API имитирует сетевую задержку и поддерживает демонстрацию ошибки загрузки.

@@ -1,17 +1,48 @@
-
-body {
-  font-family: var(--font-family);
-  font-size: var(--font-size-md);
-  color: var(--color-text);
+html {
   background: var(--color-background);
-  line-height: 1.5;
 }
 
-#root {
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+#root,
+.app-shell {
   min-height: 100vh;
 }
 
-.container {
-  width: min(100% - 32px, var(--container-width));
-  margin-inline: auto;
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-text-secondary);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+::selection {
+  color: var(--color-on-primary);
+  background: var(--color-text-secondary);
 }
