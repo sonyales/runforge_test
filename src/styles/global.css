@@ -36,9 +36,13 @@ select:focus-visible {
 }
 
 h1,
-h2,
 .display {
   font-family: var(--font-display);
+  font-weight: 400;
+}
+
+h2 {
+  font-family: var(--font-body);
   font-weight: 400;
 }
 
