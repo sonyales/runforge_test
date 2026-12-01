@@ -89,7 +89,7 @@ export function RunsPage({ theme, toggleTheme }: RunsPageProps) {
         <div className={styles.heading}>
           <p className={styles.eyebrow}>RUNFORGE / WORKSPACE</p>
           <h1>
-            История <em>запусков</em>
+            История history <em>запусков</em>
           </h1>
           <p className={styles.subtitle}>
             Все запуски AI-агентов в одном месте. Следите за ходом выполнения,
