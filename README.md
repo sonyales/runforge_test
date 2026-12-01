@@ -1,6 +1,6 @@
 # Runforge — Runs dashboard
 
-https://runforge-sable.vercel.app 
+https://runforge-test-silk.vercel.app
 
 Дашборд для просмотра запусков AI-агентов. Приложение использует React, TypeScript и Vite; данные предоставляет локальный mock API.
 
