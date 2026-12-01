@@ -7,6 +7,7 @@ import { mockRuns } from '../../data/mockRuns';
 import type { RunSort, RunStatus } from '../../types/run';
 import type { Theme } from '../../types/run';
 import styles from './RunsPage.module.css';
+import { Sun, Moon } from "lucide-react";
 
 type RunsPageProps = { 
     theme: Theme; 
@@ -102,7 +103,7 @@ export function RunsPage({ theme, toggleTheme }: RunsPageProps) {
             type="button"
             aria-label="Сменить тему"
           >
-            {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <span className={styles.total}>
             {runs.length} / {mockRuns.length} запусков
